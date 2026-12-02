@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Thinking Quiz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* VOICE: warm, encouraging classroom quiz
+   IDEA: a pink quiz card stack, A B C D answer bubbles like a test sheet
+   PICTURE: the thinking person with a question in a thought cloud
+   COLOUR and TYPE: rose pink ground, plum ink, hot pink accent; Fredoka + Nunito Sans
+   LAYOUT: title band with score, then seven question cards, results at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#F9C2DA,#2A0A1F);--band:light-dark(#F5ABCB,#3A0F2C);--card:light-dark(#FFF4F9,#4A1238);
+--ink:light-dark(#4A1238,#FCE4EF);--soft:light-dark(#6B2A52,#F3BFD7);--hot:light-dark(#C2306F,#FF7AB3);
+--deep:light-dark(#8E1A52,#FFB3D3);--on:light-dark(#FFF4F9,#2A0A1F);--ok:light-dark(#1F7A4D,#7FE0AE);--okbg:light-dark(#DDF3E7,#173B2A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2{font-family:'Fredoka',Verdana,sans-serif;line-height:1.1;margin:0;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:600}
+p{margin:0}
+.kicker{font:600 18px 'Fredoka',Verdana,sans-serif;color:var(--deep);margin-bottom:8px}
+.lead{font-size:19px;color:var(--soft);margin-top:12px;max-width:48ch}
+.hero{background:var(--band)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.art svg{width:100%;height:auto;max-height:280px;display:block}
+.float{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.pill{display:inline-block;margin-top:18px;background:var(--card);border-radius:999px;padding:8px 20px;font:600 20px 'Fredoka',Verdana,sans-serif}
+.list{display:grid;gap:22px}
+.q{background:var(--card);border-radius:28px;padding:clamp(20px,4vw,34px)}
+.q .num{font:600 16px 'Fredoka',Verdana,sans-serif;color:var(--deep);margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:56px;padding:10px 16px;border-radius:18px;border:2px solid var(--hot);background:var(--bg);color:var(--ink);font:700 16px/1.35 'Nunito Sans',Arial,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--band)}
+.opt:focus-visible,button:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.opt .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--hot);color:var(--on);display:grid;place-items:center;font:700 18px 'Fredoka',Verdana,sans-serif}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .l{background:var(--ok)}
+.opt.wrong{opacity:.75;border-style:dashed}
+.fb{margin-top:14px;font-weight:700;display:none}
+.q.done .fb{display:block}
+.result{display:none;margin-top:28px;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(24px,4vw,40px);text-align:center}
+.result h2{color:var(--bg);font-size:clamp(28px,4vw,42px)}
+.result p{margin:10px auto 20px;max-width:44ch}
+.result.show{display:block}
+.bar{height:14px;border-radius:999px;background:var(--card);overflow:hidden;margin-bottom:22px}
+.fill{height:100%;width:0;background:var(--hot);border-radius:999px;transition:width .4s ease}
+.q{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.nav{display:flex;justify-content:flex-end;margin-top:20px}
+.nav.hide{display:none}
+button.again:disabled{opacity:.45;cursor:default}
+button.again{font:600 18px 'Fredoka',Verdana,sans-serif;min-height:48px;padding:10px 28px;border-radius:999px;border:0;background:var(--hot);color:var(--on);cursor:pointer}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.art svg{max-height:200px}.opts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.float,.q{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+<div>
+<p class="kicker">Think before you believe</p>
+<h1>Critical thinking quiz</h1>
+<p class="pill" id="score" aria-live="polite">Score: 0 / 7</p>
+</div>
+<div class="art"><svg viewBox="0 0 560 520" role="img" aria-label="A person thinking with a hand on their chin and a question mark in a thought cloud">
+<circle cx="290" cy="300" r="220" fill="var(--bg)"/>
+<g class="float">
+<circle cx="372" cy="200" r="11" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/>
+<circle cx="398" cy="160" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/>
+<ellipse cx="440" cy="80" rx="100" ry="70" fill="var(--card)" stroke="var(--ink)" stroke-width="5"/>
+<path d="M412 58 C412 30 468 30 468 58 C468 82 440 82 440 104" stroke="var(--hot)" stroke-width="13" fill="none" stroke-linecap="round"/>
+<circle cx="440" cy="128" r="8" fill="var(--hot)"/>
+</g>
+<path d="M100 520 C100 420 175 370 270 370 C365 370 440 420 440 520 Z" fill="var(--hot)"/>
+<rect x="242" y="300" width="56" height="85" rx="18" fill="#E8B08F"/>
+<ellipse cx="172" cy="245" rx="17" ry="26" fill="#E8B08F"/>
+<ellipse cx="270" cy="235" rx="98" ry="112" fill="#E8B08F"/>
+<path d="M166 232 C156 128 220 100 282 104 C350 108 384 152 374 222 C357 182 318 164 280 168 C233 173 196 188 166 232 Z" fill="#4A1238"/>
+<path d="M222 206 Q238 195 254 202" stroke="#4A1238" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M294 198 Q310 189 327 196" stroke="#4A1238" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="242" cy="228" r="8.5" fill="#4A1238"/><circle cx="312" cy="226" r="8.5" fill="#4A1238"/>
+<path d="M254 298 Q276 290 296 296" stroke="#4A1238" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M400 520 L392 452 L326 352" stroke="var(--deep)" stroke-width="66" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="305" cy="338" rx="43" ry="32" fill="#E8B08F"/>
+</svg></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+<div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+<div class="list" id="list"></div>
+<div class="nav" id="navrow"><button class="again" id="next" disabled>Next question</button></div>
+<div class="result" id="result" aria-live="polite">
+<h2 id="rtitle"></h2>
+<p id="rtext"></p>
+<button class="again" id="again">Try again</button>
+</div>
+</div></main>
+
+<script>
+{
+const qs=[
+['What does critical thinking mean?',['Believing everything you read','Questioning and checking information before deciding','Always agreeing with your friends','Thinking as fast as you can'],1,'Critical thinking means asking questions and checking before you decide.'],
+['Which of these is a fact?',['Pizza is the best food','Dogs are cuter than cats','The sun rises in the east','Math is boring'],2,'A fact can be checked and proven. The others are opinions.'],
+['Which of these is an opinion?',['Summer is the most fun season','Water freezes at 0 °C','A week has seven days','Paris is in France'],0,'“Most fun” is a feeling, and people disagree. The others can be checked.'],
+['You see surprising news online. What should you do first?',['Share it right away','Believe it if it has lots of likes','Ignore everything online','Check if other reliable sources say the same thing'],3,'Checking more than one reliable source is the best first step.'],
+['A video has 1 million likes. What does that tell you?',['It must be true','It’s popular, but you still need evidence','It must be false','An expert made it'],1,'Popular doesn’t mean true. Likes are not evidence.'],
+['Which source is best for a health question?',['A doctor or a trusted health website','A random comment online','An ad selling a product','A funny meme'],0,'Experts and trusted sources are more reliable than ads or comments.'],
+['Someone shows you good evidence that you were wrong. A critical thinker should…',['Ignore it','Get angry','Think about it and be willing to change their mind','Never talk to them again'],2,'Good thinkers stay open-minded and change their minds when the evidence is strong.']];
+const L='ABCD',list=document.getElementById('list'),score=document.getElementById('score'),res=document.getElementById('result'),
+next=document.getElementById('next'),navrow=document.getElementById('navrow'),fill=document.getElementById('fill');
+let right=0,cur=0;
+const show=i=>{
+cur=i;next.disabled=true;
+next.textContent=i===qs.length-1?'See my score':'Next question';
+fill.style.width=(i/qs.length*100)+'%';
+const [q,o]=qs[i];
+list.innerHTML=`<div class="q" data-i="${i}"><p class="num">Question ${i+1} of ${qs.length}</p><h2 id="qh">${q}</h2><div class="opts" role="group" aria-labelledby="qh">${o.map((t,j)=>`<button class="opt" data-j="${j}"><span class="l">${L[j]}</span><span>${t}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+};
+const start=()=>{right=0;res.classList.remove('show');navrow.classList.remove('hide');score.textContent='Score: 0 / '+qs.length;show(0)};
+start();
+list.addEventListener('click',e=>{
+const b=e.target.closest('.opt');if(!b)return;
+const q=b.closest('.q');if(q.classList.contains('done'))return;
+const [,,ans,why]=qs[cur],ok=+b.dataset.j===ans;
+q.classList.add('done');
+q.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===ans)x.classList.add('right')});
+if(!ok)b.classList.add('wrong');
+q.querySelector('.fb').textContent=(ok?'Correct! ':'Not quite. The answer is '+L[ans]+'. ')+why;
+if(ok)right++;
+score.textContent='Score: '+right+' / '+qs.length;
+next.disabled=false;next.focus();
+});
+next.addEventListener('click',()=>{
+if(cur<qs.length-1){show(cur+1);list.querySelector('.opt').focus();return}
+fill.style.width='100%';list.innerHTML='';navrow.classList.add('hide');
+document.getElementById('rtitle').textContent='You got '+right+' out of '+qs.length+'!';
+document.getElementById('rtext').textContent=right===qs.length?'Perfect score. You’re a true critical thinker!':right>=5?'Great job! You’re thinking carefully.':'Good try! Have another go to beat your score.';
+res.classList.add('show');
+});
+document.getElementById('again').addEventListener('click',start);
+}
+</script>
+</body>
+</html>
