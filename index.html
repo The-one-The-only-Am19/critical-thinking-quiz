@@ -11,11 +11,11 @@
    PICTURE: the thinking person with a question in a thought cloud
    COLOUR and TYPE: rose pink ground, plum ink, hot pink accent; Fredoka + Nunito Sans
    LAYOUT: title band with score, then seven question cards, results at the end */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#F9C2DA,#2A0A1F);--band:light-dark(#F5ABCB,#3A0F2C);--card:light-dark(#FFF4F9,#4A1238);
 --ink:light-dark(#4A1238,#FCE4EF);--soft:light-dark(#6B2A52,#F3BFD7);--hot:light-dark(#C2306F,#FF7AB3);
 --deep:light-dark(#8E1A52,#FFB3D3);--on:light-dark(#FFF4F9,#2A0A1F);--ok:light-dark(#1F7A4D,#7FE0AE);--okbg:light-dark(#DDF3E7,#173B2A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito Sans',Arial,sans-serif;overflow-x:clip}
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
